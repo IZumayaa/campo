@@ -1,0 +1,1233 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+
+    --skyTop:#6ec6ff;
+    --skyMiddle:#9be7ff;
+    --skyBottom:#dff7ff;
+
+    --grass1:#72c66b;
+    --grass2:#4caf50;
+
+    margin:0;
+    overflow:hidden;
+    cursor:pointer;
+    position:relative;
+    min-height:100vh;
+
+    background:
+
+    radial-gradient(circle at 50% 20%,
+    rgba(255,255,220,.8) 0%,
+    rgba(255,255,220,0) 25%),
+
+    linear-gradient(
+        to bottom,
+        var(--skyTop) 0%,
+        var(--skyMiddle) 35%,
+        var(--skyBottom) 65%,
+        var(--grass1) 85%,
+        var(--grass2) 100%
+    );
+
+    transition:2s;
+}
+
+
+
+        body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+
+    background:
+        radial-gradient(circle, rgba(255,255,255,.8) 2px, transparent 3px) 5% 90%/80px 80px,
+        radial-gradient(circle, #ffd54f 2px, transparent 3px) 20% 95%/70px 70px,
+        radial-gradient(circle, #ff80ab 2px, transparent 3px) 35% 88%/90px 90px,
+        radial-gradient(circle, #fff176 2px, transparent 3px) 55% 94%/80px 80px,
+        radial-gradient(circle, #ce93d8 2px, transparent 3px) 70% 90%/85px 85px,
+        radial-gradient(circle, #81c784 2px, transparent 3px) 85% 96%/75px 75px;
+
+    opacity:.55;
+}
+
+/*======================
+      MONTAÑAS
+======================*/
+
+.mountains{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:45%;
+    overflow:hidden;
+    z-index:0;
+}
+
+.mountain{
+    position:absolute;
+    bottom:0;
+    width:100%;
+}
+
+/*======================
+      MONTAÑAS
+======================*/
+
+.mountains{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:45%;
+    overflow:hidden;
+    z-index:0;
+}
+
+.mountain{
+    position:absolute;
+    bottom:0;
+    width:100%;
+}
+
+.middle{
+
+    height:85%;
+
+    background:linear-gradient(
+        to top,
+        #4caf50,
+        #81c784
+    );
+
+    clip-path:polygon(
+        0% 100%,
+        0% 80%,
+        10% 55%,
+        18% 75%,
+        32% 30%,
+        46% 68%,
+        60% 25%,
+        74% 70%,
+        88% 40%,
+        100% 75%,
+        100% 100%
+    );
+}
+
+.front{
+
+    height:100%;
+
+    background:linear-gradient(
+        to top,
+        #2e7d32,
+        #43a047,
+        #66bb6a
+    );
+
+    clip-path:polygon(
+        0% 100%,
+        0% 90%,
+        8% 70%,
+        16% 82%,
+        28% 40%,
+        38% 72%,
+        50% 20%,
+        60% 68%,
+        74% 35%,
+        84% 75%,
+        94% 48%,
+        100% 70%,
+        100% 100%
+    );
+}
+
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+
+
+        .flower {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            animation: bloom 1.5s ease-out;
+            z-index: 1;
+        }
+
+        .flower-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #8B4513, #654321);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+
+        .petal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 15px;
+            height: 35px;
+            background: linear-gradient(to top, #FFD700, #FFF700);
+            border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+            transform-origin: 50% 90%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .petal:nth-child(1) { transform: translate(-50%, -90%) rotate(0deg); }
+        .petal:nth-child(2) { transform: translate(-50%, -90%) rotate(30deg); }
+        .petal:nth-child(3) { transform: translate(-50%, -90%) rotate(60deg); }
+        .petal:nth-child(4) { transform: translate(-50%, -90%) rotate(90deg); }
+        .petal:nth-child(5) { transform: translate(-50%, -90%) rotate(120deg); }
+        .petal:nth-child(6) { transform: translate(-50%, -90%) rotate(150deg); }
+        .petal:nth-child(7) { transform: translate(-50%, -90%) rotate(180deg); }
+        .petal:nth-child(8) { transform: translate(-50%, -90%) rotate(210deg); }
+        .petal:nth-child(9) { transform: translate(-50%, -90%) rotate(240deg); }
+        .petal:nth-child(10) { transform: translate(-50%, -90%) rotate(270deg); }
+        .petal:nth-child(11) { transform: translate(-50%, -90%) rotate(300deg); }
+        .petal:nth-child(12) { transform: translate(-50%, -90%) rotate(330deg); }
+
+        .stem {
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            width: 6px;
+            height: 60px;
+            background: linear-gradient(to bottom, #32CD32, #228B22);
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        .leaf {
+            position: absolute;
+            top: 100px;
+            left: 35px;
+            width: 20px;
+            height: 12px;
+            background: linear-gradient(45deg, #32CD32, #228B22);
+            border-radius: 0 100% 0 100%;
+            transform: rotate(-30deg);
+        }
+
+        .leaf:nth-child(2) {
+            left: 45px;
+            top: 110px;
+            transform: rotate(30deg);
+        }
+
+        @keyframes bloom {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(2deg);
+            }
+            75% {
+                transform: rotate(-2deg);
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #FFD700;
+            font-size: 20px;
+            animation: sparkleAnim 2s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes sparkleAnim {
+            0% {
+                opacity: 1;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2) rotate(180deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0) rotate(360deg);
+            }
+        }
+
+.sun {
+    position: absolute;
+    top: 50px;
+    right: 80px;
+
+    width: 120px;
+    height: 120px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(circle,
+        #fffde7 0%,
+        #ffe082 35%,
+        #ffca28 70%,
+        #ffb300 100%);
+
+    box-shadow:
+        0 0 30px rgba(255,223,0,.8),
+        0 0 60px rgba(255,223,0,.6),
+        0 0 100px rgba(255,223,0,.4),
+        0 0 180px rgba(255,223,0,.25);
+
+    z-index: 0;
+
+    animation: sunGlow 4s ease-in-out infinite;
+}
+
+@keyframes sunGlow {
+
+    0%,100%{
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    50%{
+        transform: scale(1.05);
+        filter: brightness(1.15);
+    }
+
+}
+
+/* ---------- Nubes ---------- */
+
+.cloud{
+    position:absolute;
+    background:white;
+    border-radius:100px;
+    opacity:.85;
+    z-index:0;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.08);
+
+    animation: floatCloud linear infinite;
+}
+
+.cloud::before,
+.cloud::after{
+    content:"";
+    position:absolute;
+    background:white;
+    border-radius:50%;
+}
+
+.cloud1{
+    width:170px;
+    height:55px;
+
+    top:90px;
+    left:-220px;
+
+    animation-duration:70s;
+}
+
+.cloud1::before{
+    width:65px;
+    height:65px;
+    left:20px;
+    top:-25px;
+}
+
+.cloud1::after{
+    width:85px;
+    height:85px;
+    right:25px;
+    top:-40px;
+}
+
+.cloud2{
+
+    width:220px;
+    height:65px;
+
+    top:180px;
+    left:-300px;
+
+    transform:scale(.8);
+
+    animation-duration:90s;
+    animation-delay:-20s;
+}
+
+.cloud2::before{
+    width:80px;
+    height:80px;
+    left:35px;
+    top:-30px;
+}
+
+.cloud2::after{
+    width:95px;
+    height:95px;
+    right:40px;
+    top:-45px;
+}
+
+.cloud3{
+
+    width:150px;
+    height:50px;
+
+    top:60px;
+    left:-180px;
+
+    transform:scale(.6);
+
+    animation-duration:110s;
+    animation-delay:-45s;
+}
+
+.cloud3::before{
+    width:55px;
+    height:55px;
+    left:18px;
+    top:-18px;
+}
+
+.cloud3::after{
+    width:70px;
+    height:70px;
+    right:20px;
+    top:-30px;
+}
+
+.cloud4{
+
+    width:190px;
+    height:60px;
+
+    top:250px;
+    left:-250px;
+
+    transform:scale(.75);
+
+    animation-duration:80s;
+    animation-delay:-60s;
+}
+
+.cloud4::before{
+    width:70px;
+    height:70px;
+    left:25px;
+    top:-28px;
+}
+
+.cloud4::after{
+    width:90px;
+    height:90px;
+    right:30px;
+    top:-40px;
+}
+
+.cloud5{
+    width:140px;
+    height:45px;
+    top:120px;
+    left:-180px;
+    transform:scale(.65);
+    animation-duration:95s;
+    animation-delay:-35s;
+}
+
+.cloud5::before{
+    width:50px;
+    height:50px;
+    left:18px;
+    top:-18px;
+}
+
+.cloud5::after{
+    width:70px;
+    height:70px;
+    right:18px;
+    top:-28px;
+}
+
+.cloud6{
+    width:250px;
+    height:70px;
+    top:40px;
+    left:-350px;
+    transform:scale(.95);
+    animation-duration:120s;
+    animation-delay:-80s;
+}
+
+.cloud6::before{
+    width:90px;
+    height:90px;
+    left:40px;
+    top:-35px;
+}
+
+.cloud6::after{
+    width:110px;
+    height:110px;
+    right:35px;
+    top:-50px;
+}
+
+.cloud7{
+    width:180px;
+    height:55px;
+    top:300px;
+    left:-260px;
+    transform:scale(.75);
+    animation-duration:85s;
+    animation-delay:-15s;
+}
+
+.cloud7::before{
+    width:65px;
+    height:65px;
+    left:25px;
+    top:-25px;
+}
+
+.cloud7::after{
+    width:85px;
+    height:85px;
+    right:25px;
+    top:-38px;
+}
+
+.cloud8{
+    width:210px;
+    height:60px;
+    top:160px;
+    left:-320px;
+    transform:scale(.85);
+    animation-duration:100s;
+    animation-delay:-55s;
+}
+
+.cloud8::before{
+    width:75px;
+    height:75px;
+    left:30px;
+    top:-28px;
+}
+
+.cloud8::after{
+    width:95px;
+    height:95px;
+    right:30px;
+    top:-42px;
+}
+
+@keyframes floatCloud{
+
+    from{
+        transform:translateX(-300px);
+    }
+
+    to{
+        transform:translateX(calc(100vw + 500px));
+    }
+
+}
+
+/* ---------- Brillitos ---------- */
+
+.sparkles{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.sparkle-dot{
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+
+    box-shadow:
+        0 0 5px white,
+        0 0 10px #fff9c4,
+        0 0 18px #ffe082;
+
+    animation: twinkle var(--time) ease-in-out infinite;
+}
+
+@keyframes twinkle{
+
+    0%,100%{
+        opacity:.2;
+        transform:scale(.6);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.4);
+    }
+
+}
+
+/*=========================
+      CONTROLES
+=========================*/
+
+.controls{
+    position: fixed;
+
+    top: 20px;
+    left: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    z-index: 1000;
+}
+
+/*=========================
+        BOTONES
+=========================*/
+
+.control-btn{
+
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: rgba(255,255,255,.85);
+
+    color: #2e7d32;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(8px);
+
+    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+
+    transition: .3s;
+}
+
+.control-btn:hover{
+
+    background: #4CAF50;
+    color: white;
+
+    transform: translateY(-3px) scale(1.05);
+
+    box-shadow: 0 12px 25px rgba(0,0,0,.25);
+
+}
+
+.control-btn:active{
+
+    transform: scale(.96);
+
+}
+
+
+/*==========================
+          ABEJAS
+==========================*/
+
+#bees{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 4;
+}
+
+.bee{
+    position: absolute;
+    width: 28px;
+    height: 20px;
+
+    z-index: 20;
+
+    animation: fly linear infinite;
+
+    will-change: transform;
+}
+
+.bee-body{
+    position:absolute;
+    width:20px;
+    height:14px;
+    left:4px;
+    top:3px;
+
+    border-radius:20px;
+
+    background:repeating-linear-gradient(
+        90deg,
+        #FFD600 0 5px,
+        #222 5px 9px
+    );
+}
+
+.bee-head{
+    position:absolute;
+    width:8px;
+    height:8px;
+
+    background:#222;
+
+    border-radius:50%;
+
+    left:0;
+    top:6px;
+}
+
+.wing{
+    position:absolute;
+    width:10px;
+    height:8px;
+
+    background:rgba(255,255,255,.75);
+
+    border-radius:50%;
+
+    animation:flap .12s linear infinite;
+}
+
+.wing.left{
+    left:7px;
+    top:-2px;
+}
+
+.wing.right{
+    left:12px;
+    top:-2px;
+}
+
+@keyframes flap{
+
+    0%{transform:rotate(-25deg);}
+    50%{transform:rotate(25deg);}
+    100%{transform:rotate(-25deg);}
+
+}
+
+@keyframes fly{
+
+    0%{
+        transform: translateX(0px);
+    }
+
+    100%{
+        transform: translateX(calc(100vw + 900px));
+    }
+
+}
+
+/*=========================
+        MODO NOCHE
+=========================*/
+
+body.night{
+
+    background:
+        radial-gradient(circle at 50% 15%,
+        rgba(255,255,255,.12) 0%,
+        transparent 30%),
+
+        linear-gradient(
+            to bottom,
+            #071426 0%,
+            #10294d 35%,
+            #203d6a 60%,
+            #1d3b4a 80%,
+            #102d1d 100%
+        );
+
+    transition: background 1.5s;
+}
+
+body.night .sun{
+
+    background:
+    radial-gradient(circle,
+    #ffffff,
+    #dfe8ff);
+
+    box-shadow:
+        0 0 30px white,
+        0 0 70px #bcdcff;
+
+}
+
+body.night .front{
+
+    background:
+    linear-gradient(
+        to top,
+        #0f3517,
+        #24542e,
+        #34693f
+    );
+
+}
+
+body.night .middle{
+
+    background:
+    linear-gradient(
+        to top,
+        #21422d,
+        #44795a
+    );
+
+}
+
+body.night .cloud{
+
+    background:#bcc7d6;
+    opacity:.45;
+
+}
+
+body.night .cloud::before,
+body.night .cloud::after{
+
+    background:#bcc7d6;
+
+}
+
+body.night .sparkle-dot{
+
+    background:white;
+
+    box-shadow:
+        0 0 8px white,
+        0 0 20px white,
+        0 0 35px #8cc8ff;
+
+}
+
+#shootingStar{
+    position:fixed;
+    width:180px;
+    height:2px;
+    background:linear-gradient(to right,white,transparent);
+    transform:rotate(-30deg);
+    opacity:0;
+    pointer-events:none;
+    z-index:999;
+}
+
+#fireflies{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:0;
+    transition:1s;
+    z-index:5;
+}
+
+body.night #fireflies{
+    opacity:1;
+}
+
+.firefly{
+
+    position:absolute;
+
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:#fff176;
+
+    box-shadow:
+        0 0 10px yellow,
+        0 0 20px gold,
+        0 0 35px gold;
+
+    animation:
+        twinkle 2s infinite,
+        floatFirefly 10s ease-in-out infinite;
+
+}
+
+@keyframes floatFirefly{
+
+    0%{transform:translate(0,0);}
+    25%{transform:translate(20px,-15px);}
+    50%{transform:translate(-25px,15px);}
+    75%{transform:translate(15px,-20px);}
+    100%{transform:translate(0,0);}
+
+}
+
+body.night #bees{
+    opacity:0;
+}
+
+#bees{
+    transition:1s;
+}
+
+.sparkles{
+    opacity:.2;
+    transition:1s;
+}
+
+body.night .sparkles{
+    opacity:1;
+}
+
+.shooting-star{
+
+    position:fixed;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+        0 0 8px white,
+        0 0 18px white,
+        0 0 35px #8ecbff,
+        0 0 60px #8ecbff;
+
+    z-index:20;
+
+    pointer-events:none;
+
+}
+
+.shooting-star::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:0;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:180px;
+
+    height:2px;
+
+    background:linear-gradient(
+        to left,
+        rgba(255,255,255,.9),
+        rgba(180,220,255,.7),
+        transparent
+    );
+
+    filter:blur(1px);
+
+}
+
+#textCanvas{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:10000;
+}
+
+body.showMessage .flower,
+body.showMessage #bees,
+body.showMessage #fireflies{
+    filter:blur(2px);
+}
+
+.fieldFlower{
+
+    animation:
+        bloom .8s ease,
+        sway 5s ease-in-out infinite;
+
+    z-index:2;
+
+}
+
+
+
+/* Primavera */
+
+body.spring{
+
+    --skyTop:#7fdfff;
+    --skyMiddle:#b7f1ff;
+    --skyBottom:#f2fff5;
+
+    --grass1:#6fd85d;
+    --grass2:#4caf50;
+
+}
+
+
+/* Verano */
+
+body.summer{
+
+    --skyTop:#42b8ff;
+    --skyMiddle:#86dcff;
+    --skyBottom:#dff8ff;
+
+    --grass1:#54c63d;
+    --grass2:#2e7d32;
+
+}
+
+
+/* Otoño */
+
+body.autumn{
+
+    --skyTop:#ffb45c;
+    --skyMiddle:#ffd58f;
+    --skyBottom:#fff2d0;
+
+    --grass1:#bc9447;
+    --grass2:#8d6e3f;
+
+}
+
+
+/* Invierno */
+
+body.winter{
+
+    --skyTop:#d8f2ff;
+    --skyMiddle:#edfaff;
+    --skyBottom:#ffffff;
+
+    --grass1:#dddddd;
+    --grass2:#c3c3c3;
+
+}
+
+body.spring .front{
+
+    background:linear-gradient(
+        to top,
+        #2e7d32,
+        #43a047,
+        #6ecf63
+    );
+
+}
+
+body.summer .front{
+
+    background:linear-gradient(
+        to top,
+        #1b5e20,
+        #2e7d32,
+        #43a047
+    );
+
+}
+
+body.autumn .front{
+
+    background:linear-gradient(
+        to top,
+        #8d6e63,
+        #a1887f,
+        #d4a74c
+    );
+
+}
+
+body.winter .front{
+
+    background:linear-gradient(
+        to top,
+        #cfd8dc,
+        #eceff1,
+        #ffffff
+    );
+
+}
+
+body.autumn .petal{
+
+    background:
+    linear-gradient(
+        to top,
+        #ff9800,
+        #ffd54f
+    );
+
+}
+
+body.winter .petal{
+
+    background:
+    linear-gradient(
+        to top,
+        #ffffff,
+        #dfefff
+    );
+
+}
+
+body.spring .petal{
+
+    background:
+    linear-gradient(
+        to top,
+        #ffd600,
+        #fff59d
+    );
+
+}
+
+body.summer .petal{
+
+    background:
+    linear-gradient(
+        to top,
+        #ffeb3b,
+        #fff176
+    );
+
+}
+
+body.autumn .petal{
+
+    background:
+    linear-gradient(
+        to top,
+        #ff9800,
+        #ffd54f
+    );
+
+}
+
+body.winter .petal{
+
+    background:
+    linear-gradient(
+        to top,
+        #ffffff,
+        #dfefff
+    );
+
+}
+
+body.spring .petal{
+
+    background:
+    linear-gradient(
+        to top,
+        #ffd600,
+        #fff59d
+    );
+
+}
+
+body.summer .petal{
+
+    background:
+    linear-gradient(
+        to top,
+        #ffeb3b,
+        #fff176
+    );
+
+}
+
+#seasonInfo{
+
+    position:fixed;
+
+    top:20px;
+    right:20px;
+
+    padding:12px 20px;
+
+    background:rgba(255,255,255,.8);
+
+    backdrop-filter:blur(8px);
+
+    border-radius:20px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    color:#2e7d32;
+
+    z-index:9999;
+
+    text-align:center;
+
+}
+
+#nightMessageBtn{
+
+    position:fixed;
+
+    bottom:30px;
+    right:30px;
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    transition:1s;
+
+    pointer-events:none;
+
+    z-index:9999;
+
+}
+
+
+/* aparece solamente en noche */
+
+body.night #nightMessageBtn{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+    pointer-events:auto;
+
+}
+
+
+
